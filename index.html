@@ -120,6 +120,12 @@
         Calculate Spasht
     </button>
 
+    <!-- Grah Gati Button -->
+    <button class="calculate-btn" id="grahGatiBtn" type="button">
+        <span class="btn-icon">☿</span>
+        Grah Gati
+    </button>
+
     <!-- Error -->
     <div class="error-toast" id="errorToast"></div>
 
@@ -129,6 +135,14 @@
         <div class="result-label">Calculated Grah Spasht</div>
         <div class="result-value" id="resultValue"></div>
         <div class="result-raw" id="resultRaw"></div>
+    </section>
+
+    <!-- Grah Gati Result -->
+    <section class="glass-card result-card" id="grahGatiResultCard">
+        <div class="result-decoration">☿</div>
+        <div class="result-label">Grah Gati</div>
+        <div class="result-value" id="grahGatiResultValue"></div>
+        <div class="result-raw" id="grahGatiResultRaw"></div>
     </section>
 
     <!-- Footer -->
@@ -141,6 +155,7 @@
 
 <!-- Logic -->
 <script src="calculator.js"></script>
+
 <script>
 (function() {
     'use strict';
@@ -152,68 +167,163 @@
     (function generateStars() {
         var layer = document.getElementById('starsLayer');
         var count = 80;
+
         for (var i = 0; i < count; i++) {
             var star = document.createElement('div');
+
             star.className = 'star';
             star.style.left   = Math.random() * 100 + '%';
             star.style.top    = Math.random() * 100 + '%';
-            star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
-            star.style.setProperty('--peak', (0.4 + Math.random() * 0.6).toString());
-            star.style.animationDelay = (Math.random() * 5) + 's';
-            star.style.width  = (1 + Math.random() * 2) + 'px';
-            star.style.height = star.style.width;
+
+            star.style.setProperty(
+                '--duration',
+                (2 + Math.random() * 4) + 's'
+            );
+
+            star.style.setProperty(
+                '--peak',
+                (0.4 + Math.random() * 0.6).toString()
+            );
+
+            star.style.animationDelay =
+                (Math.random() * 5) + 's';
+
+            star.style.width =
+                (1 + Math.random() * 2) + 'px';
+
+            star.style.height =
+                star.style.width;
+
             layer.appendChild(star);
         }
     })();
 
+
     // === Tab Switching ===
     var tabs = document.querySelectorAll('.ishtkaal-tab');
+
     tabs.forEach(function(tab) {
+
         tab.addEventListener('click', function() {
+
             tabs.forEach(function(t) {
                 t.classList.remove('active');
                 t.setAttribute('aria-selected', 'false');
             });
+
             tab.classList.add('active');
             tab.setAttribute('aria-selected', 'true');
 
-            var mode = tab.getAttribute('data-mode');
-            document.getElementById('panel-pal').classList.toggle('active', mode === 'pal');
-            document.getElementById('panel-ghati').classList.toggle('active', mode === 'ghati');
+            var mode =
+                tab.getAttribute('data-mode');
+
+            document
+                .getElementById('panel-pal')
+                .classList
+                .toggle('active', mode === 'pal');
+
+            document
+                .getElementById('panel-ghati')
+                .classList
+                .toggle('active', mode === 'ghati');
         });
+
     });
+
 
     // === Gather Inputs ===
     function getInputData() {
-        var t1r = document.getElementById('t1-rashi').value || '0';
-        var t1a = document.getElementById('t1-ansh').value || '0';
-        var t1k = document.getElementById('t1-kala').value || '0';
-        var t1v = document.getElementById('t1-vipla').value || '0';
 
-        var t2r = document.getElementById('t2-rashi').value || '0';
-        var t2a = document.getElementById('t2-ansh').value || '0';
-        var t2k = document.getElementById('t2-kala').value || '0';
-        var t2v = document.getElementById('t2-vipla').value || '0';
+        var t1r =
+            document.getElementById('t1-rashi').value || '0';
 
-        var t1str = t1r + ' ' + t1a + ' ' + t1k + ' ' + t1v;
-        var t2str = t2r + ' ' + t2a + ' ' + t2k + ' ' + t2v;
+        var t1a =
+            document.getElementById('t1-ansh').value || '0';
+
+        var t1k =
+            document.getElementById('t1-kala').value || '0';
+
+        var t1v =
+            document.getElementById('t1-vipla').value || '0';
+
+
+        var t2r =
+            document.getElementById('t2-rashi').value || '0';
+
+        var t2a =
+            document.getElementById('t2-ansh').value || '0';
+
+        var t2k =
+            document.getElementById('t2-kala').value || '0';
+
+        var t2v =
+            document.getElementById('t2-vipla').value || '0';
+
+
+        var t1str =
+            t1r + ' ' +
+            t1a + ' ' +
+            t1k + ' ' +
+            t1v;
+
+
+        var t2str =
+            t2r + ' ' +
+            t2a + ' ' +
+            t2k + ' ' +
+            t2v;
+
 
         // Build ishtkaal string
         var ishtkaalStr;
-        var activeMode = document.querySelector('.ishtkaal-tab.active').getAttribute('data-mode');
+
+        var activeMode =
+            document
+                .querySelector('.ishtkaal-tab.active')
+                .getAttribute('data-mode');
+
 
         if (activeMode === 'pal') {
-            var palVal = document.getElementById('ishtkaal-pal').value;
+
+            var palVal =
+                document
+                    .getElementById('ishtkaal-pal')
+                    .value;
+
+
             if (!palVal || palVal.trim() === '') {
-                throw new Error('Please enter Ishtkaal (Pal) value.');
+                throw new Error(
+                    'Please enter Ishtkaal (Pal) value.'
+                );
             }
-            ishtkaalStr = palVal.trim();
+
+            ishtkaalStr =
+                palVal.trim();
+
         } else {
-            var g = document.getElementById('ishtkaal-ghati').value || '0';
-            var p = document.getElementById('ishtkaal-pal2').value || '0';
-            var vp = document.getElementById('ishtkaal-vipal').value || '0';
-            ishtkaalStr = g + ' ' + p + ' ' + vp;
+
+            var g =
+                document
+                    .getElementById('ishtkaal-ghati')
+                    .value || '0';
+
+            var p =
+                document
+                    .getElementById('ishtkaal-pal2')
+                    .value || '0';
+
+            var vp =
+                document
+                    .getElementById('ishtkaal-vipal')
+                    .value || '0';
+
+
+            ishtkaalStr =
+                g + ' ' +
+                p + ' ' +
+                vp;
         }
+
 
         return {
             t1: t1str,
@@ -222,65 +332,268 @@
         };
     }
 
-    // === Display Result ===
+
+    // === Display Grah Spasht Result ===
     function showResult(raw) {
-        var parts = raw.split(' ');
-        // "3 rashi 13 ansh 4 kala 13 vipla"
-        var resultValue = document.getElementById('resultValue');
+
+        var parts =
+            raw.split(' ');
+
+        var resultValue =
+            document.getElementById('resultValue');
+
         resultValue.innerHTML = '';
 
+
         var units = [
-            { value: parts[0], label: 'Rashi' },
-            { value: parts[2], label: 'Ansh' },
-            { value: parts[4], label: 'Kala' },
-            { value: parts[6], label: 'Vipla' }
+            {
+                value: parts[0],
+                label: 'Rashi'
+            },
+            {
+                value: parts[2],
+                label: 'Ansh'
+            },
+            {
+                value: parts[4],
+                label: 'Kala'
+            },
+            {
+                value: parts[6],
+                label: 'Vipla'
+            }
         ];
 
+
         units.forEach(function(u) {
-            var div = document.createElement('div');
-            div.className = 'result-unit';
-            div.innerHTML = '<span class="number">' + u.value + '</span><span class="unit-label">' + u.label + '</span>';
+
+            var div =
+                document.createElement('div');
+
+            div.className =
+                'result-unit';
+
+            div.innerHTML =
+                '<span class="number">' +
+                u.value +
+                '</span>' +
+                '<span class="unit-label">' +
+                u.label +
+                '</span>';
+
             resultValue.appendChild(div);
         });
 
-        document.getElementById('resultRaw').textContent = raw;
 
-        var card = document.getElementById('resultCard');
+        document.getElementById(
+            'resultRaw'
+        ).textContent = raw;
+
+
+        var card =
+            document.getElementById(
+                'resultCard'
+            );
+
         card.classList.remove('visible');
-        // Force reflow for re-animation
+
         void card.offsetWidth;
+
         card.classList.add('visible');
     }
 
+
+    // === Display Grah Gati Result ===
+    function showGrahGatiResult(raw) {
+
+        var parts =
+            raw.split(' ');
+
+        var resultValue =
+            document.getElementById(
+                'grahGatiResultValue'
+            );
+
+        resultValue.innerHTML = '';
+
+
+        var units = [
+            {
+                value: parts[0],
+                label: 'Rashi'
+            },
+            {
+                value: parts[2],
+                label: 'Ansh'
+            },
+            {
+                value: parts[4],
+                label: 'Kala'
+            },
+            {
+                value: parts[6],
+                label: 'Vipla'
+            }
+        ];
+
+
+        units.forEach(function(u) {
+
+            var div =
+                document.createElement('div');
+
+            div.className =
+                'result-unit';
+
+            div.innerHTML =
+                '<span class="number">' +
+                u.value +
+                '</span>' +
+                '<span class="unit-label">' +
+                u.label +
+                '</span>';
+
+            resultValue.appendChild(div);
+        });
+
+
+        document.getElementById(
+            'grahGatiResultRaw'
+        ).textContent = raw;
+
+
+        var card =
+            document.getElementById(
+                'grahGatiResultCard'
+            );
+
+        card.classList.remove('visible');
+
+        void card.offsetWidth;
+
+        card.classList.add('visible');
+    }
+
+
+    // === Error ===
     function showError(msg) {
-        var toast = document.getElementById('errorToast');
-        toast.textContent = '⚠ ' + msg;
-        toast.classList.add('visible');
+
+        var toast =
+            document.getElementById(
+                'errorToast'
+            );
+
+        toast.textContent =
+            '⚠ ' + msg;
+
+        toast.classList.add(
+            'visible'
+        );
+
+
         setTimeout(function() {
-            toast.classList.remove('visible');
+
+            toast.classList.remove(
+                'visible'
+            );
+
         }, 4000);
     }
 
-    // === Calculate Button ===
-    document.getElementById('calculateBtn').addEventListener('click', function() {
-        document.getElementById('errorToast').classList.remove('visible');
-        document.getElementById('resultCard').classList.remove('visible');
 
-        try {
-            var data = getInputData();
-            var result = calculate(data);
-            showResult(result);
-        } catch (e) {
-            showError(e.message || 'Calculation error');
-        }
-    });
+    // ============================================================
+    // GRAH SPASHT CALCULATION
+    // ============================================================
 
-    // === Enter key triggers calculation ===
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-            document.getElementById('calculateBtn').click();
+    document
+        .getElementById('calculateBtn')
+        .addEventListener(
+            'click',
+            function() {
+
+                document
+                    .getElementById('errorToast')
+                    .classList.remove('visible');
+
+                document
+                    .getElementById('resultCard')
+                    .classList.remove('visible');
+
+
+                try {
+
+                    var data =
+                        getInputData();
+
+                    var result =
+                        calculate(data);
+
+                    showResult(result);
+
+                } catch (e) {
+
+                    showError(
+                        e.message ||
+                        'Calculation error'
+                    );
+                }
+            }
+        );
+
+
+    // ============================================================
+    // GRAH GATI CALCULATION
+    // ============================================================
+
+    document
+        .getElementById('grahGatiBtn')
+        .addEventListener(
+            'click',
+            function() {
+
+                document
+                    .getElementById('errorToast')
+                    .classList.remove('visible');
+
+                document
+                    .getElementById('grahGatiResultCard')
+                    .classList.remove('visible');
+
+
+                try {
+
+                    var data =
+                        getInputData();
+
+                    var result =
+                        calculateGrahGati(data);
+
+                    showGrahGatiResult(result);
+
+                } catch (e) {
+
+                    showError(
+                        e.message ||
+                        'Grah Gati calculation error'
+                    );
+                }
+            }
+        );
+
+
+    // === Enter key triggers Grah Spasht calculation ===
+    document.addEventListener(
+        'keydown',
+        function(e) {
+
+            if (e.key === 'Enter') {
+
+                document
+                    .getElementById('calculateBtn')
+                    .click();
+            }
         }
-    });
+    );
 
 })();
 </script>
